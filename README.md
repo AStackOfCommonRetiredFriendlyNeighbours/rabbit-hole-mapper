@@ -120,7 +120,7 @@ rabbit-hole-mapper/
 
 School planning is in Swiss Standard German in [docs/my-project.md](docs/my-project.md). See [verification notes](docs/verification.md) for checks actually performed and their limits.
 
-An unchanged copy of the existing editable Word document and its original sketch is kept in Git-ignored `docs/private/`. The originals remain untouched. Review personal information, embedded metadata and redistribution rights before sharing these files. Supporting public diagrams can go in `docs/assets/` after review. The final school document is maintained in Writer/Word and must eventually be exported to `docs/documentation.pdf`; no final PDF has been generated.
+An unchanged copy of the existing editable Word document and its original sketch is kept in Git-ignored `docs/private/`. The originals remain untouched. Review personal information, embedded metadata and redistribution rights before sharing these files. Supporting public diagrams can go in `docs/assets/` after review. The final school document is maintained in Writer/Word and must eventually be exported to `docs/documentation.pdf`; the current planning draft is exported as [docs/documentation.pdf](docs/documentation.pdf). It still needs to be completed after implementation.
 
 Next: fetch `/nodes` inside `useEffect` in `EditorPage`, handle loading/errors, and first display a simple list. Continue with create, edit, confirmed delete, login/protection, then recursive trees. The full roadmap and planned tests are in the project plan.
 
