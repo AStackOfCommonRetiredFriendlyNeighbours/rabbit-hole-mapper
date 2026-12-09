@@ -14,7 +14,23 @@ Expanded child boxes have an orange trash button. Deletion opens a dark confirma
 
 Child topics and their entire branches can be assigned to a new parent using the two-click interaction below. Root topics stay fixed, and choices that would create a loop are rejected.
 
-Editing node content, creating new root trees, deleting whole trees, login and route protection are not implemented yet. The editor routes are currently accessible without logging in. The mock API has no authentication.
+The landing page at `/` is the Rabbit Holes overview. It lists root topics, creates named research trees and deletes whole trees after confirmation. Each card opens its tree at `/editor/:rootId`. The tree title appears centred in orange in the shared top bar; clicking the Rabbit Hole Mapper wordmark returns to the overview. `/rabbit-holes` redirects to `/` for existing links.
+
+The overview is the intended landing page after login. A separate visitor introduction can be connected when login is implemented; it is not currently used as the home page.
+
+Titles, descriptions and notes are editable inside expanded boxes. Text changes save to json-server when a field loses focus; pressing Enter also saves the title. Sources are managed with an add-URL field and individual remove buttons, and each saved link appears only once. Empty titles and invalid resource URLs are rejected, and a failed save keeps the draft visible for retry. Root renames update the centred top-bar title and the overview after returning to it.
+
+Login and route protection are not implemented yet. Both the overview and editor routes are currently accessible without logging in. The mock API has no authentication.
+
+## Workspace navigation
+
+The editor's top bar stays in place while the canvas scrolls horizontally and vertically. Use a mouse wheel, trackpad, touch scrolling or the canvas scrollbars. Drag empty canvas with the primary mouse button to pan; topic cards and controls keep their usual behaviour. Focus the canvas to scroll with the keyboard.
+
+Diagonal scrolling moves both axes together, including small trackpad movements. Shift + wheel scrolls sideways. Reversing a drag at the canvas edge responds immediately.
+
+Dragging does not cancel a selected connection. A single click on empty canvas still cancels selection.
+
+Ctrl/Cmd + scrolling over the canvas zooms around the pointer from 50% to 200%; ordinary scrolling still pans. The top bar keeps its normal size, and the canvas has no zoom controls.
 
 ## Moving connections
 
@@ -22,19 +38,27 @@ Editing node content, creating new root trees, deleting whole trees, login and r
 2. Click the title of the topic that should become its new parent. The selected child and all its descendants move together. The new parent's existing children stay where they are.
 3. Click empty workspace, press Escape or use Cancel to exit selection without changing anything. Choosing the current parent also cancels without saving.
 
-The new parent can be a root topic or a topic in another research tree. A topic cannot become its own parent or move underneath one of its descendants. Clicking another connection changes the selected child. Normal expand/collapse behaviour returns after saving or cancelling; creation and deletion are disabled during selection.
+The new parent can be the root or another topic in the open tree. The existing `/editor` URL still shows all trees together and allows moving branches between them. A topic cannot become its own parent or move underneath one of its descendants. Clicking another connection changes the selected child. Normal expand/collapse behaviour returns after saving or cancelling; creation and deletion are disabled during selection.
 
 Only the selected child's `parentId` is changed, using one PATCH request. Its descendants keep their existing parent references.
 
+## Inline editing
+
+Expand a topic and edit its labelled fields. Titles are required; descriptions and notes can be cleared.
+
+Sources appear once as clickable links. Enter a full HTTP/HTTPS URL and press the orange plus or Enter to add it. Use the pencil beside a source to edit its URL in place, then save with ✓ or Enter. A small hint marks an unsubmitted addition or edit. Clicking away leaves the draft open; a valid save closes the editor, and invalid or failed changes keep the draft available. Cancel with × or Escape. The separate × beside a normal link removes it. Adding and removing save immediately; leaving the URL input does not add anything. Invalid and duplicate URLs are rejected. Failed additions and edits retain the typed URL for retry, and failed removals leave the link visible. Other link changes pause while a source is being edited.
+
+Only the field being saved is temporarily disabled, so another field can still be edited. Concurrent saves merge their own fields without replacing other saved changes. Creation, deletion and connection changes pause during saves; text editing pauses during tree mutations or connection selection. Textareas scroll independently of the canvas.
+
+If saving fails, the typed value stays in the field with an error. Reconnect, focus the field and leave it again to retry. Drafts are held in the component, so save them successfully before navigating away or moving their branch.
+
 ## Planned functionality
 
-- Create research trees (Rabbit Holes) and find them in an overview after logging in.
-- Store descriptions, personal notes and resource links with each topic.
-- Edit titles, descriptions and links inside expanded boxes, saving changes automatically when an input loses focus.
-- Delete an entire Rabbit Hole, including all descendants, from the overview after confirmation. Root boxes will not have their own delete button.
-- Show loading and error states, and keep the displayed data synchronized with json-server.
+- Add login/logout and protect the overview and editor; redirect successful logins to `/`.
+- Connect the public introduction for visitors who are not logged in.
+- Complete the school documentation and final fresh-clone verification.
 
-These remaining features are described in the school documentation and are not implemented yet. Login will be a simplified frontend implementation following the course material.
+Login will be a simplified frontend implementation following the course material.
 
 ## Technology
 
@@ -92,12 +116,14 @@ The preview command requires a build and does not start json-server. Production 
 
 | Path | Component | Current behaviour |
 | --- | --- | --- |
-| `/` | HomePage | Public introduction |
+| `/` | RabbitHolesPage | Landing page with tree creation and deletion; currently public |
 | `/login` | LoginPage | Login placeholder |
-| `/editor` | EditorPage | Loads an expandable research tree; currently public |
+| `/rabbit-holes` | Redirect | Redirects to `/` |
+| `/editor/:rootId` | EditorPage | Opens one root and its descendants; currently public |
+| `/editor` | EditorPage | Existing combined view of all trees; currently public |
 | `/nodes/:id` | EditNodePage | Edit placeholder; currently public |
 
-`ProtectedRoute` currently passes all visitors through. The separate edit route comes from the initial scaffold; its role will be reviewed when implementing the planned inline editing workflow.
+`ProtectedRoute` currently passes all visitors through. The separate `/nodes/:id` route remains an unused scaffold placeholder; node editing takes place inline in the editor.
 
 ## Mock API and data model
 
@@ -111,13 +137,15 @@ The preview command requires a build and does not start json-server. Production 
 | PATCH | `/nodes/:id` | Update a node |
 | DELETE | `/nodes/:id` | Delete a node |
 
-json-server provides these endpoints. The frontend uses GET `/nodes` to load topics, POST `/nodes` to create children, PATCH `/nodes/:id` to reconnect children before deletion or assign a new parent to a topic, and DELETE `/nodes/:id` to remove a topic. Saved responses update the displayed tree; failures during deletion trigger a reload of the server data when possible. Mutations persist in `db.json`. Reparenting prevents self-references and cycles. Node content editing, broader data validation and whole-tree deletion remain to be implemented.
+json-server provides these endpoints. The frontend uses GET `/nodes` to load topics, POST `/nodes` to create children, PATCH `/nodes/:id` to save inline fields, reconnect children before deletion or assign a new parent to a topic, and DELETE `/nodes/:id` to remove a topic. Saved responses update the displayed tree; failures during deletion trigger a reload of the server data when possible. Mutations persist in `db.json`. Reparenting prevents self-references and cycles. Root creation also uses POST with `parentId: null`. Whole-tree deletion removes descendants before their ancestors, leaving other research trees untouched. Title and source URL validation are implemented for inline editing. Broader validation of externally modified database contents remains future work.
 
 Deletion moves each direct child before deleting its parent. These requests are sequential because json-server does not provide transactions. If a request fails, the parent is retained and children already moved remain with their saved parent; the editor reports the failure.
 
 Wikipedia's MediaWiki REST API is a proposed inspiration for the data model, pending teacher approval. The example data is locally authored; no Wikipedia article content is included. Parent relationships, personal notes and the node creation date are custom application fields.
 
 If a move request fails, the editor reloads the server data when possible. This also handles a successful save whose response was lost, without sending extra parent changes.
+
+Whole-tree deletion also uses sequential requests, starting at the deepest topics and deleting the root last. If a request fails, deletion stops and the overview reloads the saved data when possible. Completed deletions are not rolled back; deleting descendants first avoids leaving orphaned children.
 
 ## Project structure
 
@@ -152,7 +180,7 @@ The editable source is maintained in Word or LibreOffice Writer. Local working d
 
 ## Next implementation step
 
-Implement inline editing so new topics can be renamed and their descriptions, notes and sources updated using PATCH. Then add the Rabbit Holes overview with root creation and confirmed whole-tree deletion.
+Implement login/logout and protect the overview and editor, using `/` as the destination after login. Then update the school documentation and verify the complete application from a fresh clone.
 
 ## License
 

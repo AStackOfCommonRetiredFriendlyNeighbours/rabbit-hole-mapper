@@ -1,14 +1,16 @@
+import { useState } from 'react'
 import { Outlet } from 'react-router'
 import Navbar from './Navbar.jsx'
 
 export default function Layout() {
-  // TODO: Extend the shared page shell as the application grows.
+  const [workspaceTitle, setWorkspaceTitle] = useState('')
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar />
+      <Navbar workspaceTitle={workspaceTitle} />
       <main id="main-content" className="page" tabIndex={-1}>
-        <Outlet />
+        <Outlet context={{ setWorkspaceTitle }} />
       </main>
     </>
   )

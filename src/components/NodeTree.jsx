@@ -3,6 +3,7 @@ import NodeCard from './NodeCard.jsx'
 export default function NodeTree({
   nodes,
   parentId = null,
+  rootId,
   onAddChild,
   onDeleteNode,
   creatingParentId,
@@ -10,8 +11,12 @@ export default function NodeTree({
   selectedConnectionId,
   onSelectConnection,
   onReparentNode,
+  onUpdateNode,
+  editingDisabled,
 }) {
-  const children = nodes.filter((node) => node.parentId === parentId)
+  const children = nodes.filter((node) => (
+    node.parentId === parentId && (parentId !== null || !rootId || node.id === rootId)
+  ))
   const isChoosingConnection = selectedConnectionId !== null
 
   if (children.length === 0) return null
@@ -37,6 +42,8 @@ export default function NodeTree({
             isBusy={isBusy || isChoosingConnection}
             isChoosingConnection={isChoosingConnection}
             onReparentNode={onReparentNode}
+            onUpdateNode={onUpdateNode}
+            editingDisabled={editingDisabled}
           />
           <button
             className="add-child"
@@ -58,6 +65,8 @@ export default function NodeTree({
             selectedConnectionId={selectedConnectionId}
             onSelectConnection={onSelectConnection}
             onReparentNode={onReparentNode}
+            onUpdateNode={onUpdateNode}
+            editingDisabled={editingDisabled}
           />
         </li>
       ))}

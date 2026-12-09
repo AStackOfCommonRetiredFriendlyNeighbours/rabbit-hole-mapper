@@ -8,7 +8,7 @@ export default function HomePage() {
       <h1>Rabbit Hole Mapper</h1>
       <p>Follow your curiosity. Map your discoveries.</p>
       <p>Plan research paths and keep discoveries, notes and sources connected.</p>
-      <Link to="/editor">Open the editor placeholder</Link>
+      <Link to="/rabbit-holes">Open your Rabbit Holes</Link>
     </section>
   )
 }

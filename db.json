@@ -17,7 +17,9 @@
       "title": "Filesystems",
       "description": "How operating systems organize data",
       "notes": "Compare different filesystems.",
-      "links": [],
+      "links": [
+        "https://guthib.com/"
+      ],
       "createdAt": "2026-12-09"
     },
     {
@@ -26,7 +28,9 @@
       "title": "Networking",
       "description": "Understanding computer networks",
       "notes": "",
-      "links": [],
+      "links": [
+        "https://guthib.com/"
+      ],
       "createdAt": "2026-12-09"
     }
   ],

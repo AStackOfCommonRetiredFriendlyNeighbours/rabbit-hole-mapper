@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export default function DeleteNodeDialog({ node, onCancel, onConfirm }) {
+export default function DeleteNodeDialog({ node, title, onCancel, onConfirm }) {
   const dialogRef = useRef(null)
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export default function DeleteNodeDialog({ node, onCancel, onConfirm }) {
       aria-labelledby="delete-dialog-title"
       onCancel={onCancel}
     >
-      <h2 id="delete-dialog-title">Delete "{node.title}"?</h2>
+      <h2 id="delete-dialog-title">{title ?? `Delete "${node.title}"?`}</h2>
       <div className="dialog-actions">
         <button className="dialog-cancel" type="button" onClick={onCancel}>Cancel</button>
         <button className="dialog-delete" type="button" onClick={onConfirm}>Delete</button>
