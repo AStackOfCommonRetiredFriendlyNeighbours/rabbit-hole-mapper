@@ -29,5 +29,6 @@
       "links": [],
       "createdAt": "2026-12-09"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

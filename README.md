@@ -2,80 +2,122 @@
 
 Follow your curiosity. Map your discoveries.
 
-A visual workspace for mapping research journeys, connecting discoveries and organizing knowledge.
-Research often branches into related questions. This project aims to keep those paths, personal notes and sources together.
+A visual workspace for mapping research journeys, connecting discoveries and organizing knowledge. Each research topic is represented by a box containing a title, description, personal notes and resource links. Connected boxes form a tree that records how a research topic develops.
 
-## Status
+The project is being developed for Swiss module M294 (Frontend mit React).
 
-Initial scaffold for Swiss module M294 (Frontend mit React). The app currently renders four placeholder routes with shared navigation and base styles. A separate json-server serves three sample nodes.
+## Current status
 
-**Fetching, CRUD, login, route protection and tree visualization are not implemented.** Editor routes are currently public; `ProtectedRoute` is only a pass-through placeholder. The mock API has no authentication. Use example data only.
+The project currently contains a React/Vite scaffold, shared navigation, basic monochrome styling and a separate json-server with three sample nodes. The editor loads nodes from the API and displays connected topic boxes on a subtle grid. Clicking a title expands or collapses its description, notes and source links. Multiple roots and nested children are supported, with loading, error and empty states. Root headers are orange, and the transparent orange plus below each box creates a connected child topic in json-server.
 
-Planned features: load nodes with loading/error states, create and edit notes and URLs, confirm deletion, prevent orphaned children and cycles, add course-style frontend login, and display selectable recursive research trees. Build working CRUD before advanced visualization.
+Expanded child boxes have an orange trash button. Deletion opens a dark confirmation dialog with an orange Delete button and blurred backdrop. Cancel or Escape closes it without changing data. Confirming reconnects children to the parent above before removing the topic. Root boxes cannot be deleted individually.
+
+Child topics and their entire branches can be assigned to a new parent using the two-click interaction below. Root topics stay fixed, and choices that would create a loop are rejected.
+
+Editing node content, creating new root trees, deleting whole trees, login and route protection are not implemented yet. The editor routes are currently accessible without logging in. The mock API has no authentication.
+
+## Moving connections
+
+1. Click the connection directly above a child box. That connection belongs to the child; it turns orange and the other connections become brighter.
+2. Click the title of the topic that should become its new parent. The selected child and all its descendants move together. The new parent's existing children stay where they are.
+3. Click empty workspace, press Escape or use Cancel to exit selection without changing anything. Choosing the current parent also cancels without saving.
+
+The new parent can be a root topic or a topic in another research tree. A topic cannot become its own parent or move underneath one of its descendants. Clicking another connection changes the selected child. Normal expand/collapse behaviour returns after saving or cancelling; creation and deletion are disabled during selection.
+
+Only the selected child's `parentId` is changed, using one PATCH request. Its descendants keep their existing parent references.
+
+## Planned functionality
+
+- Create research trees (Rabbit Holes) and find them in an overview after logging in.
+- Store descriptions, personal notes and resource links with each topic.
+- Edit titles, descriptions and links inside expanded boxes, saving changes automatically when an input loses focus.
+- Delete an entire Rabbit Hole, including all descendants, from the overview after confirmation. Root boxes will not have their own delete button.
+- Show loading and error states, and keep the displayed data synchronized with json-server.
+
+These remaining features are described in the school documentation and are not implemented yet. Login will be a simplified frontend implementation following the course material.
 
 ## Technology
 
-React, Vite, JavaScript/JSX, `react-router`, json-server, native CSS and the native Fetch API (planned). npm manages dependencies. The generated Vite template uses Oxlint for linting. No graph, UI or state-management libraries are included.
+- React with JavaScript and JSX
+- Vite
+- React Router (`react-router`)
+- json-server
+- Native CSS
+- Native Fetch API for server requests
+- npm and Oxlint
 
-## Start locally
+The design uses black, white and grey with small burnt orange accents for interaction, selection and focus.
 
-Prerequisites: Node.js 22.12 or newer (a supported LTS release recommended), npm and Git. These instructions assume a local clone of this repository.
+## Getting started
 
-```bash
+Prerequisites: Node.js 22.12 or newer, npm and Git.
+
+```sh
+git clone https://github.com/AStackOfCommonRetiredFriendlyNeighbours/rabbit-hole-mapper.git
 cd rabbit-hole-mapper
 npm install
 ```
 
-Terminal 1, in the project directory:
+Start json-server in one terminal:
 
-```bash
+```sh
 npm run api
 ```
 
-Terminal 2, in the same directory:
+Start the frontend in another terminal, from the same project directory:
 
-```bash
+```sh
 npm run dev
 ```
 
-- Frontend: http://localhost:5173
-- API: http://localhost:3000
-- Sample nodes: http://localhost:3000/nodes
+| Service | Local address |
+| --- | --- |
+| Frontend | http://localhost:5173 |
+| Mock API | http://localhost:3000 |
+| Sample nodes | http://localhost:3000/nodes |
 
-Both processes run independently. Stop each with Ctrl+C. Vite uses a strict port so it fails clearly if 5173 is occupied. If the API port is occupied, stop the conflicting process before restarting.
+The servers run independently. Stop each with Ctrl+C. Vite is configured to use port 5173 and will fail if it is occupied. Make sure port 3000 is available for json-server.
 
-```bash
-npm run lint
-npm run build
-npm run preview
+## Development commands
+
+```sh
+npm run lint      # Check source code
+npm run build     # Create the production build in dist/
+npm run preview   # Preview the production build locally
 ```
 
-The last command serves the production build locally; it does not start the API. Production hosting will need an SPA fallback to `index.html` for direct route navigation.
+The preview command requires a build and does not start json-server. Production hosting needs an SPA fallback to `index.html` for direct route navigation.
 
-## Routes
+## Current routes
 
-| Path | Page | Current access |
+| Path | Component | Current behaviour |
 | --- | --- | --- |
-| `/` | HomePage | Public |
-| `/login` | LoginPage | Public placeholder |
-| `/editor` | EditorPage | Public placeholder; protection planned |
-| `/nodes/:id` | EditNodePage | Public placeholder; protection planned |
+| `/` | HomePage | Public introduction |
+| `/login` | LoginPage | Login placeholder |
+| `/editor` | EditorPage | Loads an expandable research tree; currently public |
+| `/nodes/:id` | EditNodePage | Edit placeholder; currently public |
 
-## Mock API
+`ProtectedRoute` currently passes all visitors through. The separate edit route comes from the initial scaffold; its role will be reviewed when implementing the planned inline editing workflow.
+
+## Mock API and data model
+
+`db.json` contains a flat `nodes` collection. Each node has `id`, `parentId`, `title`, `description`, `notes`, `links` and `createdAt`. IDs are strings. A node with `parentId: null` is a root; other nodes reference their parent's ID. This allows multiple research trees without a separate collection.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
 | GET | `/nodes` | Read all nodes |
 | GET | `/nodes/:id` | Read one node |
 | POST | `/nodes` | Create a node |
-| PATCH | `/nodes/:id` | Edit a node |
+| PATCH | `/nodes/:id` | Update a node |
 | DELETE | `/nodes/:id` | Delete a node |
 
-json-server provides these endpoints; the UI does not call them yet. Mutations change `db.json`. The mock API does not enforce parent references, prevent cycles, or protect child nodes from deletion. Those checks remain application TODOs.
+json-server provides these endpoints. The frontend uses GET `/nodes` to load topics, POST `/nodes` to create children, PATCH `/nodes/:id` to reconnect children before deletion or assign a new parent to a topic, and DELETE `/nodes/:id` to remove a topic. Saved responses update the displayed tree; failures during deletion trigger a reload of the server data when possible. Mutations persist in `db.json`. Reparenting prevents self-references and cycles. Node content editing, broader data validation and whole-tree deletion remain to be implemented.
 
-Nodes use string IDs and a flat `parentId` reference; `null` denotes a root. Multiple roots and arbitrary nesting are supported by the proposed model. `createdAt` is the application's creation date, not a Wikipedia revision timestamp.
+Deletion moves each direct child before deleting its parent. These requests are sequential because json-server does not provide transactions. If a request fails, the parent is retained and children already moved remain with their saved parent; the editor reports the failure.
 
-Wikipedia's MediaWiki REST API is a **proposed** model inspiration, pending teacher approval. API field availability and custom fields are documented in [the project plan](docs/my-project.md). Sample text is locally authored; no Wikipedia article content is bundled.
+Wikipedia's MediaWiki REST API is a proposed inspiration for the data model, pending teacher approval. The example data is locally authored; no Wikipedia article content is included. Parent relationships, personal notes and the node creation date are custom application fields.
+
+If a move request fails, the editor reloads the server data when possible. This also handles a successful save whose response was lost, without sending extra parent changes.
 
 ## Project structure
 
@@ -83,25 +125,12 @@ Wikipedia's MediaWiki REST API is a **proposed** model inspiration, pending teac
 rabbit-hole-mapper/
 ├── docs/
 │   ├── assets/
-│   ├── private/                    # Local only, ignored by Git
-│   ├── my-project.md
-│   └── verification.md
+│   └── Rabbit_Hole_Mapper_Dokumentation.pdf
 ├── public/
 ├── src/
 │   ├── assets/
-│   ├── components/
-│   │   ├── Layout.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── ProtectedRoute.jsx
-│   │   ├── NodeTree.jsx
-│   │   ├── NodeCard.jsx
-│   │   ├── NodeDetails.jsx
-│   │   └── NodeForm.jsx
-│   ├── pages/
-│   │   ├── HomePage.jsx
-│   │   ├── LoginPage.jsx
-│   │   ├── EditorPage.jsx
-│   │   └── EditNodePage.jsx
+│   ├── components/       # Layout, navigation, route and node placeholders
+│   ├── pages/            # Home, login, editor and edit-node pages
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
@@ -112,20 +141,19 @@ rabbit-hole-mapper/
 ├── LICENSE
 ├── package.json
 ├── package-lock.json
-├── README.md
 └── vite.config.js
 ```
 
-## Documentation and next steps
+## Documentation
 
-School planning is in Swiss Standard German in [docs/my-project.md](docs/my-project.md). See [verification notes](docs/verification.md) for checks actually performed and their limits.
+The school documentation is written in Swiss Standard German and available as [Rabbit_Hole_Mapper_Dokumentation.pdf](docs/Rabbit_Hole_Mapper_Dokumentation.pdf). It contains the project idea, user stories, storyboard, component plan and test plan. It is a work in progress; the test plan does not represent completed tests, and some chapters still need to be aligned with the revised user stories.
 
-An unchanged copy of the existing editable Word document and its original sketch is kept in Git-ignored `docs/private/`. The originals remain untouched. Review personal information, embedded metadata and redistribution rights before sharing these files. Supporting public diagrams can go in `docs/assets/` after review. The final school document is maintained in Writer/Word and must eventually be exported to `docs/documentation.pdf`; the current planning draft is exported as [docs/documentation.pdf](docs/documentation.pdf). It still needs to be completed after implementation.
+The editable source is maintained in Word or LibreOffice Writer. Local working documents in `docs/private/` are ignored by Git. The required final submission filename is `docs/documentation.pdf`; the current PDF still uses the filename linked above.
 
-Next: fetch `/nodes` inside `useEffect` in `EditorPage`, handle loading/errors, and first display a simple list. Continue with create, edit, confirmed delete, login/protection, then recursive trees. The full roadmap and planned tests are in the project plan.
+## Next implementation step
 
-Repository publication is pending explicit owner approval and teacher clarification: the school originally requires a private repository. Intended GitHub settings: `rabbit-hole-mapper`, public visibility, default branch `main`. Suggested topics: `react`, `vite`, `knowledge-graph`, `research-tool`, `node-editor`, `json-server`, `open-source`. No remote or public repository is configured by this scaffold.
+Implement inline editing so new topics can be renamed and their descriptions, notes and sources updated using PATCH. Then add the Rabbit Holes overview with root creation and confirmed whole-tree deletion.
 
 ## License
 
-Project code and newly authored documentation are licensed under the [MIT License](LICENSE), copyright 2026 Elias Brecheis. Third-party dependencies retain their own licenses. Existing private school documents and the original storyboard are excluded from this licensing statement; redistribution rights must be reviewed separately. Imported Wikipedia content would also require its own applicable attribution and licensing.
+Project code is licensed under the [MIT License](LICENSE), copyright 2026 Elias Brecheis. Third-party dependencies retain their own licenses. The existing school document and original storyboard are not relicensed by this README.
