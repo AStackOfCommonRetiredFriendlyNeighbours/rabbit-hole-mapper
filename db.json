@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "id": "1",
+      "parentId": null,
+      "title": "Linux",
+      "description": "Exploring the Linux ecosystem",
+      "notes": "Research different distributions and system components.",
+      "links": [
+        "https://kernel.org"
+      ],
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "2",
+      "parentId": "1",
+      "title": "Filesystems",
+      "description": "How operating systems organize data",
+      "notes": "Compare different filesystems.",
+      "links": [],
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "3",
+      "parentId": "1",
+      "title": "Networking",
+      "description": "Understanding computer networks",
+      "notes": "",
+      "links": [],
+      "createdAt": "2026-12-09"
+    }
+  ]
+}

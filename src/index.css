@@ -1,0 +1,49 @@
+:root {
+  color-scheme: dark;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-hover: #292929;
+  --border: #404040;
+  --text: #ededed;
+  --text-muted: #a3a3a3;
+  --accent: #e87538;
+  --accent-hover: #c65d28;
+  --accent-soft: #2c211c;
+  --radius: 4px;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; line-height: 1.6; }
+h1 { line-height: 1.2; }
+p { max-width: 70ch; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--text); text-underline-offset: 0.25em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.wordmark { font-weight: 650; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+nav a[aria-current="page"] { text-decoration-color: var(--accent); }
+.page { max-width: 1120px; margin: 0 auto; padding: 3rem 2rem; }
+.eyebrow, .placeholder { color: var(--text-muted); }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; }
+.skip-link { position: absolute; top: -100px; left: 1rem; padding: 0.5rem; background: var(--surface); }
+.skip-link:focus { top: 0.5rem; }
+/* TODO: Add the editor grid and selected-node styles when the tree is built. */
