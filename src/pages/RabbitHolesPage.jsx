@@ -110,7 +110,6 @@ export default function RabbitHolesPage() {
     <section className="overview" aria-labelledby="overview-title">
       <header className="overview-header">
         <div>
-          <p className="eyebrow">Your workspace</p>
           <h1 id="overview-title">Rabbit Holes</h1>
         </div>
         <form className="create-hole-form" onSubmit={createHole}>

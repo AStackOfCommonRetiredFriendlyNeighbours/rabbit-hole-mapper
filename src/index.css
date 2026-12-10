@@ -30,6 +30,9 @@ a { color: var(--text); text-underline-offset: 0.25em; }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
@@ -40,16 +43,17 @@ a:hover { color: var(--accent); }
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
-.site-header nav { grid-column: 3; justify-self: end; }
+.header-account { display: flex; align-items: center; gap: 0.35rem; grid-column: 3; justify-self: end; min-width: 0; }
+.header-account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logout-action { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; margin: -0.5rem 0; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--accent); }
+.logout-action:hover { background: var(--surface-hover); }
 .workspace-title { grid-column: 2; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--accent); text-align: center; font-size: 0.95rem; font-weight: 550; line-height: 1.6; }
 .wordmark { font-weight: 650; text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-nav a[aria-current="page"] { text-decoration-color: var(--accent); }
 .page { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 3rem 2rem; }
 .eyebrow, .placeholder { color: var(--text-muted); }
 .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; }
 .skip-link { position: absolute; top: -100px; left: 1rem; padding: 0.5rem; background: var(--surface); }
-.skip-link:focus { top: 0.5rem; }
+.skip-link:focus { position: fixed; top: 0.5rem; z-index: 3; }
 
 
 .page:has(.editor) { display: flex; min-height: 0; max-width: none; padding: 0; overflow: hidden; }
@@ -212,7 +216,7 @@ body:has(.delete-dialog[open]) { overflow: hidden; }
 
 @media (max-width: 700px) {
   .site-header { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; padding: 1rem; }
-  .site-header nav { grid-column: 2; grid-row: 1; }
+  .header-account { grid-column: 2; grid-row: 1; }
   .workspace-title { grid-column: 1 / -1; grid-row: 2; }
 }
 
@@ -229,6 +233,14 @@ body:has(.editor) #root { height: 100dvh; min-height: 0; overflow: hidden; }
 .node-field input:disabled, .node-field textarea:disabled { opacity: 0.6; }
 .node-field [aria-invalid="true"] { border-color: var(--accent); }
 .node-field p[role="alert"] { color: var(--accent); font-size: 0.75rem; }
+.login-card { max-width: 420px; margin: 0 auto; padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.login-card h1 { margin: 0 0 0.5rem; font-size: 1.75rem; font-weight: 550; }
+.login-card > p { margin: 0; color: var(--text-muted); }
+.login-form { display: grid; gap: 1rem; margin: 1.5rem 0; }
+.login-form input { min-height: 44px; font-size: 1rem; }
+.login-error { margin: 0; color: var(--accent); font-size: 0.85rem; }
+.login-card .login-demo { font-size: 0.8rem; }
+.login-demo code { color: var(--text); overflow-wrap: anywhere; }
 .node-save-status { min-height: 1.2em; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.7rem !important; }
 
 .source-list { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }

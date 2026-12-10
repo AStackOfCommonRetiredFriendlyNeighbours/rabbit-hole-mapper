@@ -32,6 +32,15 @@
         "https://guthib.com/"
       ],
       "createdAt": "2026-12-09"
+    },
+    {
+      "id": "7qvvZXkfT9Y",
+      "parentId": "1",
+      "title": "New topic",
+      "description": "",
+      "notes": "",
+      "links": [],
+      "createdAt": "2026-12-09"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

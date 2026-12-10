@@ -16,11 +16,11 @@ Child topics and their entire branches can be assigned to a new parent using the
 
 The landing page at `/` is the Rabbit Holes overview. It lists root topics, creates named research trees and deletes whole trees after confirmation. Each card opens its tree at `/editor/:rootId`. The tree title appears centred in orange in the shared top bar; clicking the Rabbit Hole Mapper wordmark returns to the overview. `/rabbit-holes` redirects to `/` for existing links.
 
-The overview is the intended landing page after login. A separate visitor introduction can be connected when login is implemented; it is not currently used as the home page.
+Signed-out visitors see the login page. After signing in, they land on the overview. The shared header stays visible while the page scrolls. When signed in, it shows the username and an orange exit button that returns to the login page.
 
 Titles, descriptions and notes are editable inside expanded boxes. Text changes save to json-server when a field loses focus; pressing Enter also saves the title. Sources are managed with an add-URL field and individual remove buttons, and each saved link appears only once. Empty titles and invalid resource URLs are rejected, and a failed save keeps the draft visible for retry. Root renames update the centred top-bar title and the overview after returning to it.
 
-Login and route protection are not implemented yet. Both the overview and editor routes are currently accessible without logging in. The mock API has no authentication.
+The school demo uses username `demo` and password `rabbit-hole`. Signing in opens the Rabbit Holes overview. The session survives a reload in the same tab and ends when you log out. Route protection runs in the browser only. The mock API has no authentication.
 
 ## Workspace navigation
 
@@ -54,11 +54,7 @@ If saving fails, the typed value stays in the field with an error. Reconnect, fo
 
 ## Planned functionality
 
-- Add login/logout and protect the overview and editor; redirect successful logins to `/`.
-- Connect the public introduction for visitors who are not logged in.
-- Complete the school documentation and final fresh-clone verification.
-
-Login will be a simplified frontend implementation following the course material.
+- Finish the remaining school test cases and verify the setup from a fresh clone.
 
 ## Technology
 
@@ -116,14 +112,14 @@ The preview command requires a build and does not start json-server. Production 
 
 | Path | Component | Current behaviour |
 | --- | --- | --- |
-| `/` | RabbitHolesPage | Landing page with tree creation and deletion; currently public |
-| `/login` | LoginPage | Login placeholder |
-| `/rabbit-holes` | Redirect | Redirects to `/` |
-| `/editor/:rootId` | EditorPage | Opens one root and its descendants; currently public |
-| `/editor` | EditorPage | Existing combined view of all trees; currently public |
-| `/nodes/:id` | EditNodePage | Edit placeholder; currently public |
+| `/` | RabbitHolesPage | Protected overview with tree creation and deletion |
+| `/login` | LoginPage | Public demo login. Signed-in users go to `/` |
+| `/rabbit-holes` | Redirect | Protected alias for `/` |
+| `/editor/:rootId` | EditorPage | Protected view of one root and its descendants |
+| `/editor` | EditorPage | Protected combined view of all trees |
+| `/nodes/:id` | EditNodePage | Protected edit placeholder |
 
-`ProtectedRoute` currently passes all visitors through. The separate `/nodes/:id` route remains an unused scaffold placeholder; node editing takes place inline in the editor.
+`ProtectedRoute` redirects signed-out visitors to `/login`. Node editing takes place inline in the editor.
 
 ## Mock API and data model
 
@@ -174,13 +170,13 @@ rabbit-hole-mapper/
 
 ## Documentation
 
-The school documentation is written in Swiss Standard German and available as [Rabbit_Hole_Mapper_Dokumentation.pdf](docs/Rabbit_Hole_Mapper_Dokumentation.pdf). It contains the project idea, user stories, storyboard, component plan and test plan. It is a work in progress; the test plan does not represent completed tests, and some chapters still need to be aligned with the revised user stories.
+The school documentation is written in Swiss Standard German and available as [Rabbit_Hole_Mapper_Dokumentation.pdf](docs/Rabbit_Hole_Mapper_Dokumentation.pdf). It contains the project idea, user stories, storyboard, component diagram and test plan. The manual login checks passed for direct editor access while signed out, refreshing an open map while signed in and using the browser's Back button after logout. The remaining test cases are open.
 
 The editable source is maintained in Word or LibreOffice Writer. Local working documents in `docs/private/` are ignored by Git. The required final submission filename is `docs/documentation.pdf`; the current PDF still uses the filename linked above.
 
 ## Next implementation step
 
-Implement login/logout and protect the overview and editor, using `/` as the destination after login. Then update the school documentation and verify the complete application from a fresh clone.
+Verify the complete application from a fresh clone using the setup instructions above.
 
 ## License
 
