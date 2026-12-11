@@ -18,7 +18,7 @@
       "description": "How operating systems organize data",
       "notes": "Compare different filesystems.",
       "links": [
-        "https://guthib.com/"
+        "https://www.geeksforgeeks.org/linux-unix/linux-file-system/"
       ],
       "createdAt": "2026-12-09"
     },
@@ -26,21 +26,102 @@
       "id": "3",
       "parentId": "1",
       "title": "Networking",
-      "description": "Understanding computer networks",
+      "description": "Discovering Networking possibilities",
       "notes": "",
       "links": [
-        "https://guthib.com/"
+        "https://www.redhat.com/en/blog/sysadmin-essentials-networking-basics"
       ],
       "createdAt": "2026-12-09"
     },
     {
       "id": "7qvvZXkfT9Y",
       "parentId": "1",
-      "title": "New topic",
+      "title": "Hardware support",
+      "description": "Some Hardware has no Drivers with Linux",
+      "notes": "I discovered that a lot of my Laptop's hardware needed tinkering to get them to work with linux.",
+      "links": [
+        "https://github.com/jmole/hp-spectre-linux"
+      ],
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "PcENBn8lvFc",
+      "parentId": "7qvvZXkfT9Y",
+      "title": "IPU6 Webcams",
+      "description": "IPU6 Webcams are notoriously bad when it comes to Linux support.",
+      "notes": "I tinkered a lot to get my Webcam working.",
+      "links": [
+        "https://github.com/AStackOfCommonRetiredFriendlyNeighbours/libcamera-ov08x40-fedora"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "QkTJOAiHPI4",
+      "parentId": "7qvvZXkfT9Y",
+      "title": "NVIDIA GPU",
+      "description": "NVIDIA GPU Support was very bad in the past.",
+      "notes": "Some Distros like cachyos have great native NVIDIA support tho.",
+      "links": [
+        "https://discuss.cachyos.org/t/current-status-and-recommendations-for-nvidia-drivers-on-cachyos-with-rtx-3060-ti/2330"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "7wa0_HANoKU",
+      "parentId": "1",
+      "title": "Terminal",
+      "description": "The Good old Linux Terminal",
+      "notes": "The terminal still is an essential tool you need to master if you want to use Linux.",
+      "links": [
+        "https://www.w3schools.com/bash/",
+        "https://youtu.be/TVEsYVpvrw8?si=FZKbBuHc2AgCcGi1"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "Cs79XzznNts",
+      "parentId": "3",
+      "title": "VPN and Tailnets",
+      "description": "Differences, pros and cons of Tailnets and VPNs",
+      "notes": "I use Tailscale for selfhosting stuff and Mullvad for getting around censorship",
+      "links": [
+        "https://tailscale.com/blog/how-tailscale-works",
+        "https://mullvad.net/en/vpn"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "ijSD4Ev2N6E",
+      "parentId": "Cs79XzznNts",
+      "title": "Mullvad VPN",
+      "description": "More Detailed look at Mullvad",
+      "notes": "Mullvad is great for privacy but it is very bad for getting around streaming service region locks since Mullvad isn't competing in the arms race between streaming services and VPN providers.",
+      "links": [
+        "https://mullvad.net/en/vpn"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "NBowXKA0HkQ",
+      "parentId": "2",
+      "title": "BTRFS",
       "description": "",
       "notes": "",
-      "links": [],
-      "createdAt": "2026-12-09"
+      "links": [
+        "https://en.wikipedia.org/wiki/Btrfs"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "F58_2xa_x30",
+      "parentId": "Cs79XzznNts",
+      "title": "Tailscale",
+      "description": "Tailscale is mostly used for Private Tailnets",
+      "notes": "Tailscale is great for self hosting things It can even provide https with Tailscale serve",
+      "links": [
+        "https://tailscale.com/"
+      ],
+      "createdAt": "2026-12-11"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

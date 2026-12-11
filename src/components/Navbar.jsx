@@ -1,9 +1,13 @@
 import { NavLink } from 'react-router'
+import logo from '../assets/logo.svg'
 
 export default function Navbar({ workspaceTitle, username, signOut }) {
   return (
     <header className="site-header">
-      <NavLink to="/" className="wordmark">Rabbit Hole Mapper</NavLink>
+      <NavLink to="/" className="wordmark">
+        <img className="brand-symbol" src={logo} width="32" height="32" alt="" aria-hidden="true" />
+        <span>Rabbit Hole Mapper</span>
+      </NavLink>
       {workspaceTitle && <h1 className="workspace-title" title={workspaceTitle}>{workspaceTitle}</h1>}
       {username && (
         <div className="header-account">
