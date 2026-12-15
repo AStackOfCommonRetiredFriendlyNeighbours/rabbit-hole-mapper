@@ -122,6 +122,72 @@
         "https://tailscale.com/"
       ],
       "createdAt": "2026-12-11"
+    },
+    {
+      "id": "K2o6mqIt4J0",
+      "parentId": null,
+      "title": "Mechanical Keyboards",
+      "description": "Discovering Cool mechanical Keyboards",
+      "notes": "You can manipulate how a Keyboard sounds and feels a surbrising amount",
+      "links": [
+        "https://www.youtube.com/@Glarses"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "-YZ1YXA4W5I",
+      "parentId": "K2o6mqIt4J0",
+      "title": "Switches",
+      "description": "Different Switches",
+      "notes": "A switch is maybe the most important part of a Keyboard",
+      "links": [
+        "https://akkogear.de/collections/switches"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "V1HavaJ4fls",
+      "parentId": "-YZ1YXA4W5I",
+      "title": "Linear Switches",
+      "description": "This might be the most loved switch type",
+      "notes": "Linear switches differ in spring weight sound and feel but they all have a linear force curve when you press them",
+      "links": [
+        "https://akkogear.de/collections/linear-switches"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "rzaStJEgS4Y",
+      "parentId": "K2o6mqIt4J0",
+      "title": "Stabilizers",
+      "description": "These Rattle and sound horrible when bad",
+      "notes": "Lubing or tuning will Improve stab problems",
+      "links": [
+        "https://mechanicalkeyboard.net/best-keyboard-stabilizers/"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "7WMOeN1ty9k",
+      "parentId": "-YZ1YXA4W5I",
+      "title": "Tactile Switches",
+      "description": "These have a Tactile bump in their force curve",
+      "notes": "Some people really like these I personally prefer Linears",
+      "links": [
+        "https://akkogear.de/collections/tactile-switches"
+      ],
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "ldwIp75xEMo",
+      "parentId": "-YZ1YXA4W5I",
+      "title": "Clicky Switches",
+      "description": "These Make horrible clicky noises",
+      "notes": "If you use these you are a menace to society",
+      "links": [
+        "https://akkogear.de/collections/clicky-switches"
+      ],
+      "createdAt": "2026-12-11"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

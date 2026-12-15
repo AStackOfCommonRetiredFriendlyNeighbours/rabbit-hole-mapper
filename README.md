@@ -8,7 +8,7 @@ The project is being developed for Swiss module M294 (Frontend mit React).
 
 ## Current status
 
-The project currently contains a React/Vite scaffold, shared navigation, basic monochrome styling and a separate json-server with three sample nodes. The editor loads nodes from the API and displays connected topic boxes on a subtle grid. Clicking a title expands or collapses its description, notes and source links. Multiple roots and nested children are supported, with loading, error and empty states. Root headers are orange, and the transparent orange plus below each box creates a connected child topic in json-server.
+The project currently contains a React/Vite scaffold, shared navigation, basic monochrome styling and a separate json-server with three sample nodes. The editor loads nodes from the API and displays connected topic boxes on a solid dark canvas. Clicking a title expands or collapses its description, notes and source links. Multiple roots and nested children are supported, with loading, error and empty states. Root headers are orange, and the transparent orange plus below each box creates a connected child topic in json-server.
 
 Expanded child boxes have an orange trash button. Deletion opens a dark confirmation dialog with an orange Delete button and blurred backdrop. Cancel or Escape closes it without changing data. Confirming reconnects children to the parent above before removing the topic. Root boxes cannot be deleted individually.
 

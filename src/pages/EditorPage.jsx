@@ -393,7 +393,6 @@ export default function EditorPage() {
       <div
         ref={workspaceRef}
         className={`graph-workspace${isPanning ? ' is-panning' : ''}`}
-        style={{ backgroundSize: `${24 * zoom}px ${24 * zoom}px` }}
         role="region"
         aria-label="Research tree"
         tabIndex={0}
